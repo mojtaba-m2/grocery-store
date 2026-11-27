@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Grocery Store
+
+A responsive grocery store web application built with Next.js, React, and TypeScript. This project provides a simple online shopping experience with product browsing, search, pagination, shopping cart management, discount codes, and order submission.
+
+## Features
+
+- Product Catalog: Browse available grocery products.
+- Product Details: View individual product information, images, descriptions, and prices.
+- Product Search: Search products by title.
+- Pagination: Navigate through the product catalog.
+- Shopping Cart: Add products, increase or decrease quantities, and remove items.
+- Cart Persistence: Store shopping cart data in Local Storage.
+- Price Calculation: Calculate subtotal, discount, and final price.
+- Discount Codes: Validate and apply discount codes.
+- Order Submission: Submit customer information and shopping cart items.
+- Dashboard: Add new products to the product catalog.
+
+## Tech Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Axios
+- React Paginate
+- JSON Server
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
+- Node.js 20.9 or later
+- npm
+
+### Installation
+
+1. Clone the repository:
+
+git clone <your-repository-url>
+cd grocery
+2. Install dependencies:
+
+npm install
+3. Start JSON Server:
+
+npx json-server@0.17.4 --watch src/data/db.json --port 8000
+4. Start the Next.js development server:
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+5. Open http://localhost:3000 in your browser.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Note: JSON Server and the Next.js development server must both be running. The application currently uses http://localhost:8000 as its API base URL.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| npm run dev | Start the development server |
+| npm run build | Build the application for production |
+| npm run start | Start the production server |
+| npm run lint | Run ESLint |
 
-## Learn More
+## API Resources
 
-To learn more about Next.js, take a look at the following resources:
+The local JSON Server database (src/data/db.json) includes:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Endpoint | Description |
+| --- | --- |
+| /products | Retrieve and create products |
+| /discounts | Retrieve discount codes |
+| /orders | Submit customer orders |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notes
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- JSON Server is used as a mock REST API for local development.
+- Product, discount, and order data are managed through the local JSON Server database.
+- A hosted API is required for the application to work with its current API requests in a public deployment.
+- This project does not currently include a real payment gateway or user authentication.
